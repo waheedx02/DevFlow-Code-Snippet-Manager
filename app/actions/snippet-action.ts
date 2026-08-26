@@ -58,28 +58,6 @@ function timeAgo(date: Date) {
   return "just now";
 }
 
-export async function getRecentSnippets(limit = 8): Promise<SnippetCardData[]> {
-  const { userId } = await auth();
-  if (!userId) return [];
-
-  const snippets = await prisma.snippet.findMany({
-    where: { authorId: userId },
-    orderBy: { createdAt: "desc" },
-    take: limit,
-  });
-
-  return Promise.all(
-    snippets.map(async (s: Snippet) => ({
-      id: s.id,
-      title: s.title,
-      description: s.description ?? "",
-      language: s.language,
-      timeAgo: timeAgo(s.createdAt),
-      codeHTML: await highlightSnippet(s.code.slice(0, 300), s.language),
-    }))
-  );
-}
-
 export async function deleteSnippet(id: string) {
   const { userId } = await auth();
   if (!userId) throw new Error("Not signed in.");
