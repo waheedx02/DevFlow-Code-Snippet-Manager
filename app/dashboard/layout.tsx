@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
@@ -138,9 +139,11 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                     <div className="p-3 border-t border-slate-800/60">
                         <div className="flex items-center gap-3 px-3 py-3 rounded-lg bg-slate-800/30 hover:bg-slate-800/50 transition">
                             {user.imageUrl ? (
-                                <img
+                                <Image
                                     src={user.imageUrl}
                                     alt={user.fullName || "User"}
+                                    width={36}
+                                    height={36}
                                     className="w-9 h-9 rounded-full object-cover border border-slate-700"
                                 />
                             ) : (
@@ -166,7 +169,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                 {/* Header */}
                 <header className="sticky top-0 z-20 h-16 flex items-center justify-between gap-4 px-4 sm:px-6 border-b border-slate-800/60 bg-[#0f1117]/95 backdrop-blur-sm">
                     {/* Mobile menu + Breadcrumb */}
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                         <button
                             onClick={toggleSidebar}
                             className="p-2 -ml-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition md:hidden shrink-0"
@@ -175,23 +178,33 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                             <Menu size={20} />
                         </button>
 
-                        {/* Breadcrumb - hidden on small screens */}
-                        <nav className="hidden sm:flex items-center gap-2 text-sm min-w-0">
-                            {breadcrumbs.map((crumb, i) => (
-                                <div key={i} className="flex items-center gap-2 min-w-0">
-                                    {i > 0 && <span className="text-slate-600 shrink-0">/</span>}
-                                    {crumb.href === "#" ? (
-                                        <span className="text-slate-400 truncate">{crumb.label}</span>
-                                    ) : (
-                                        <Link
-                                            href={crumb.href}
-                                            className="text-slate-400 hover:text-slate-300 transition truncate"
-                                        >
-                                            {crumb.label}
-                                        </Link>
-                                    )}
-                                </div>
-                            ))}
+                        {/* Breadcrumb */}
+                        <nav className="flex items-center gap-2 text-sm min-w-0 overflow-hidden">
+                            <div className="flex items-center gap-2 min-w-0 overflow-x-auto scrollbar-hide whitespace-nowrap">
+                                {breadcrumbs.map((crumb, i) => (
+                                    <div
+                                        key={i}
+                                        className="flex items-center gap-2 min-w-0 shrink-0"
+                                    >
+                                        {i > 0 && (
+                                            <span className="text-slate-600 shrink-0">/</span>
+                                        )}
+
+                                        {crumb.href === "#" ? (
+                                            <span className="text-slate-400 truncate max-w-[140px] sm:max-w-none">
+                                                {crumb.label}
+                                            </span>
+                                        ) : (
+                                            <Link
+                                                href={crumb.href}
+                                                className="text-slate-400 hover:text-slate-300 transition truncate max-w-[140px] sm:max-w-none"
+                                            >
+                                                {crumb.label}
+                                            </Link>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
                         </nav>
                     </div>
 
