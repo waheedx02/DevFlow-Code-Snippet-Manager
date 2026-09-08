@@ -3,11 +3,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import Providers from "./components/Provider";
 import "./globals.css";
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <ClerkProvider>
       <html lang="en">

@@ -9,18 +9,15 @@ export function WelcomeToast() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(() =>
+    searchParams.get("welcome") === "1" ? "Welcome to DevFlow!" : null
+  );
 
   useEffect(() => {
     if (searchParams.get("welcome") !== "1") return;
-
-    const isNewAccount = searchParams.get("new") === "1";
-    setMessage(isNewAccount ? "Account created! Welcome to DevFlow." : "Successfully signed in! Welcome back!");
-
-    // Strip the params so refresh/back-navigation doesn't replay the toast
+    // Strip the param so refresh/back-navigation doesn't replay the toast
     const params = new URLSearchParams(searchParams.toString());
     params.delete("welcome");
-    params.delete("new");
     const query = params.toString();
     router.replace(query ? `${pathname}?${query}` : pathname);
     // eslint-disable-next-line react-hooks/exhaustive-deps

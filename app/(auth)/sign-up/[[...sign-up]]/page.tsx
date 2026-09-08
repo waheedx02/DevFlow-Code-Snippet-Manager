@@ -77,7 +77,7 @@ function SignUpForm() {
     });
 
     if (signUpError) {
-      const errorCode = (signUpError as any)?.errors?.[0]?.code;
+      const errorCode = (signUpError as { errors?: { code?: string }[] }).errors?.[0]?.code;
 
       // The user-friendly bit: a duplicate account isn't just an error
       // banner, it switches the whole card into a dedicated, helpful state.
@@ -153,7 +153,7 @@ function SignUpForm() {
           )}
           {step === "exists" && (
             <>
-              <h1 className="text-xl font-bold text-white tracking-tight pt-2">You're already with us</h1>
+              <h1 className="text-xl font-bold text-white tracking-tight pt-2">You are already with us</h1>
               <p className="text-xs text-slate-400">This email already has a DevFlow account</p>
             </>
           )}
@@ -175,7 +175,7 @@ function SignUpForm() {
               </span>
               <div className="text-xs text-slate-300 leading-relaxed">
                 <span className="text-white font-semibold">{email}</span> is already registered.
-                Sign in instead — we'll take you straight there.
+                Sign in instead — we will take you straight there.
               </div>
             </div>
 

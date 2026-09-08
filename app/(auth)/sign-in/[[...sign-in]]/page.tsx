@@ -78,7 +78,8 @@ function SignInForm() {
     });
 
     if (signInError) {
-      const errorCode = (signInError as any)?.errors?.[0]?.code;
+      const errorCode = (signInError as { errors?: Array<{ code?: string }> })
+        .errors?.[0]?.code;
       if (errorCode === "form_identifier_not_found") {
         router.push("/sign-up?message=Account+not+found.+Please+sign+up+to+access+DevFlow.");
       } else {
@@ -205,7 +206,7 @@ function SignInForm() {
 
         {/* Footer Redirect */}
         <p className="text-center text-xs text-slate-400 pt-2">
-          Don't have an account?{" "}
+          Dont have an account?{" "}
           <Link href="/sign-up" className="text-cyan-400 hover:underline font-semibold">
             Sign up
           </Link>
