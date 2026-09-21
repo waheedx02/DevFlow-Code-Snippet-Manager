@@ -46,10 +46,9 @@ function SignUpForm() {
     try {
       const { error } = await signUp.sso({
         strategy: "oauth_google",
-        redirectCallbackUrl: "/sign-up/sso-callback",
+        redirectCallbackUrl: "/s/callback",
         redirectUrl: "/dashboard",
       });
-
       if (error) {
         console.error("Clerk Google OAuth error:", error);
         setError(
