@@ -47,7 +47,7 @@ function SignInForm() {
     try {
       const { error } = await signIn.sso({
         strategy: "oauth_google",
-        redirectCallbackUrl: "/s/callback",
+        redirectCallbackUrl: "/sign-in/sso-callback",
         redirectUrl: "/dashboard",
       });
 
