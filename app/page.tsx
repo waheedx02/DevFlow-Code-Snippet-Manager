@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Show, UserButton } from "@clerk/nextjs";
+import { ArrowRight, Code2, Sparkles, Zap } from "lucide-react";
 
 const features = [
   {
@@ -286,54 +288,89 @@ export default function LandingPage() {
       </header>
 
       {/* ── Hero ───────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-6 pb-24 pt-20 md:pt-28">
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+      <section className="relative mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-16 md:pb-24 md:pt-28">
+        {/* Background glow */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[600px] overflow-hidden">
+          <div className="absolute left-1/2 top-[-200px] h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-[120px]" />
+          <div className="absolute left-[20%] top-[100px] h-[300px] w-[400px] rounded-full bg-blue-500/5 blur-[100px]" />
+        </div>
+
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="relative text-center lg:text-left">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-gradient-to-r from-cyan-400/10 to-blue-400/10 px-3 py-1.5 text-xs font-medium text-cyan-300 shadow-lg shadow-cyan-400/5">
+              <Sparkles className="h-3.5 w-3.5" />
               Built for developers who reuse code
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
             </span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight text-white md:text-5xl">
-              Your code snippets.{" "}
-              <span className="text-cyan-400">Organized, searchable, reusable.</span>
+            <h1 className="mt-6 text-xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl xl:text-6xl">
+              Your Code Snippets Manager
             </h1>
-            <p className="mt-5 max-w-lg text-lg text-slate-400">
+            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-slate-400 sm:text-lg lg:mx-0">
               DevFlow helps you store, organize, and instantly access your most
-              useful code snippets. Write once, reuse everywhere.
+              useful code snippets. Write once, reuse everywhere with a lightning-fast, developer-first experience.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
               <Show when="signed-out">
                 <Link
                   href="/sign-up"
-                  className="rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-[#0a1420] transition hover:bg-cyan-300"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 px-6 py-3 font-semibold text-[#0a1420] shadow-lg shadow-cyan-400/25 transition-all hover:scale-[1.02] hover:shadow-xl hover:shadow-cyan-400/30 sm:w-auto"
                 >
+                  <Zap className="h-4 w-4" />
                   Get started free
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/sign-in"
-                  className="rounded-xl border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/30 px-6 py-3 font-semibold text-slate-200 backdrop-blur-sm transition-all hover:border-slate-600 hover:bg-slate-800/50 hover:text-white sm:w-auto"
                 >
+                  <Code2 className="h-4 w-4" />
                   Sign in
                 </Link>
               </Show>
               <Show when="signed-in">
                 <Link
                   href="/dashboard"
-                  className="rounded-xl bg-cyan-400 px-6 py-3 font-semibold text-[#0a1420] transition hover:bg-cyan-300"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 px-6 py-3 font-semibold text-[#0a1420] shadow-lg shadow-cyan-400/25 transition-all hover:scale-[1.02] hover:shadow-xl hover:shadow-cyan-400/30 sm:w-auto"
                 >
                   Go to Dashboard
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/add"
-                  className="rounded-xl border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/30 px-6 py-3 font-semibold text-slate-200 backdrop-blur-sm transition-all hover:border-slate-600 hover:bg-slate-800/50 hover:text-white sm:w-auto"
                 >
+                  <Sparkles className="h-4 w-4" />
                   Add a snippet
                 </Link>
               </Show>
             </div>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500 lg:justify-start">
+              <div className="flex items-center gap-2">
+                <div className="flex -space-x-2">
+                  <div className="h-7 w-7 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 ring-2 ring-[#0a1420]" />
+                  <div className="h-7 w-7 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 ring-2 ring-[#0a1420]" />
+                  <div className="h-7 w-7 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 ring-2 ring-[#0a1420]" />
+                </div>
+                <span>Built for developers</span>
+              </div>
+              <div className="hidden h-4 w-px bg-slate-800 sm:block" />
+              <span>Fast, secure & private</span>
+            </div>
           </div>
 
-          <DashboardPreview />
+          <div className="relative">
+            <div className="relative mx-auto max-w-xl overflow-hidden rounded-2xl">
+              <div className="absolute -inset-6 -z-10 rounded-[2.5rem] blur-3xl" />
+              <Image
+                src="/hero-section-image.webp"
+                alt="DevFlow dashboard preview"
+                width={1600}
+                height={1000}
+                className="h-auto w-full"
+                priority
+              />
+            </div>
+          </div>
         </div>
       </section>
 

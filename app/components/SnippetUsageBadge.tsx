@@ -10,28 +10,27 @@ export function SnippetUsageBadge() {
   const pathname = usePathname();
   const [count, setCount] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [mounted, setMounted] = useState(false); // Add this
-
-  // Only render after client-side hydration
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [mounted] = useState(() => typeof window !== "undefined");
 
   useEffect(() => {
     if (!mounted) return; // Don't fetch until mounted
 
+    let cancelled = false;
     (async () => {
       setIsLoading(true);
       try {
         const c = await getSnippetCount();
-        setCount(c);
+        if (!cancelled) setCount(c);
       } catch (err) {
         console.error("Failed to fetch snippet count:", err);
-        setCount(0); // Fallback to 0 if fetch fails
+        if (!cancelled) setCount(0); // Fallback to 0 if fetch fails
       } finally {
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     })();
+    return () => {
+      cancelled = true;
+    };
   }, [pathname, mounted]);
 
   // Don't render until hydrated to avoid build-time errors

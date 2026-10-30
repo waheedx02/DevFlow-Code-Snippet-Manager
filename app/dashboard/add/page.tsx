@@ -26,7 +26,7 @@ export default async function AddSnippetPage() {
           <span className="p-4 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-4">
             <Lock size={32} />
           </span>
-          <h3 className="text-white font-semibold text-lg mb-1">You've hit the free-tier limit</h3>
+          <h3 className="text-white font-semibold text-lg mb-1">You&apos;ve hit the free-tier limit</h3>
           <p className="text-slate-400 text-sm mb-6 max-w-sm">
             DevFlow is running on free hosting right now, so each account can keep up to{" "}
             {MAX_SNIPPETS_PER_USER} snippets at a time. Delete one to make room for a new one.

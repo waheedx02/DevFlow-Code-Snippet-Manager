@@ -2,9 +2,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useUser, useClerk } from "@clerk/nextjs";
-import { User, Settings, LogOut, ChevronDown } from "lucide-react";
-import { dark } from "@clerk/themes";
+import { User, Settings, LogOut } from "lucide-react";
 
 export function UserMenu() {
   const { user, isLoaded } = useUser();
@@ -51,9 +51,11 @@ export function UserMenu() {
         aria-expanded={open}
       >
         {user.imageUrl ? (
-          <img
+          <Image
             src={user.imageUrl}
             alt={displayName}
+            width={36}
+            height={36}
             className="w-9 h-9 rounded-full object-cover border border-slate-700"
           />
         ) : (
@@ -71,9 +73,11 @@ export function UserMenu() {
           {/* User info header */}
           <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800">
             {user.imageUrl ? (
-              <img
+              <Image
                 src={user.imageUrl}
                 alt={displayName}
+                width={40}
+                height={40}
                 className="w-10 h-10 rounded-full object-cover border border-slate-700 shrink-0"
               />
             ) : (
@@ -92,7 +96,7 @@ export function UserMenu() {
             <button
               onClick={() => {
                 setOpen(false);
-                openUserProfile({ theme: "dark" } as any);
+                openUserProfile({ theme: "dark" } as Record<string, unknown>);
               }}
               className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition text-left cursor-pointer"
               role="menuitem"
@@ -104,7 +108,7 @@ export function UserMenu() {
             <button
               onClick={() => {
                 setOpen(false);
-                openUserProfile({ __experimental_startPath: "/security", theme: "dark" } as any);
+                openUserProfile({ __experimental_startPath: "/security", theme: "dark" } as Record<string, unknown>);
               }}
               className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-white transition text-left cursor-pointer"
               role="menuitem"
